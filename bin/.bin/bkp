@@ -62,14 +62,28 @@ function backupUSB {
 function backup {
     unlock_vault || return $?
     /usr/bin/bash $DIR/.bin/vault backup --one-file-system \
-        --exclude="*/node_modules/*" --exclude-caches=true $DIR/Documents
+        --exclude="*/node_modules/*" \
+        --exclude="*/.pnpm-store/*" \
+        --exclude="*/.pnp/*" \
+        --exclude="*/.yarn/*" \
+        --exclude="*/.next/*" \
+        --exclude="*/.vercel/*" \
+        --exclude-caches=true \
+        $DIR/Documents
 }
 
 function idrive {
     /usr/bin/bash $DIR/.bin/idrive -q unlock || return $?
     /usr/bin/bash $DIR/.bin/idrive backup --one-file-system \
-        --exclude="*/node_modules/*" --exclude-caches=true \
+        --exclude="*/node_modules/*" \
+        --exclude="*/.pnpm-store/*" \
+        --exclude="*/.pnp/*" \
+        --exclude="*/.yarn/*" \
+        --exclude="*/.next/*" \
+        --exclude="*/.vercel/*" \
+        --exclude-caches=true \
         /home/ricardo/Documents/ricardo/config/dotfiles/ --tag "dotfiles"
+
     /usr/bin/bash $DIR/.bin/idrive forget \
         --keep-daily=30 --keep-monthly=12 --prune
 }

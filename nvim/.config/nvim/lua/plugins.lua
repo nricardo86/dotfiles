@@ -1,75 +1,52 @@
-return {
-    {
-        "folke/which-key.nvim",
-        opts = {
-            preset = "helix",
-            defaults = {},
-            spec = {
-                {
-                    mode = { "n", "x" },
-                    { "<leader>b", group = "misc" },
-                    { "<leader>g", group = "Goto" },
-                    { "<leader>h", group = "git" },
-                    { "<leader>s", group = "search" },
-                    { "<leader>v", group = "splits" },
-                },
-            },
+-- Order matters: colorscheme and snacks first, blink.cmp before LSP.
+vim.cmd.colorscheme("tokyonight-night")
+require("nvim-web-devicons").setup({})
+require("plugins.snacks")
+
+require("which-key").setup({
+    preset = "helix",
+    defaults = {},
+    spec = {
+        {
+            mode = { "n", "x" },
+            { "<leader>b", group = "misc" },
+            { "<leader>g", group = "Goto" },
+            { "<leader>h", group = "git" },
+            { "<leader>s", group = "search" },
+            { "<leader>v", group = "splits" },
         },
     },
-    {
-        "mbbill/undotree",
-        config = function()
-            vim.keymap.set("n", "<leader>bt", vim.cmd.UndotreeToggle, { desc = "UndotreeToggle" })
-        end,
+})
+
+vim.keymap.set("n", "<leader>bt", vim.cmd.UndotreeToggle, { desc = "UndotreeToggle" })
+
+require("bufferline").setup({})
+vim.keymap.set("n", "<C-n>", ":bn<CR>")
+vim.keymap.set("n", "<C-p>", ":bp<CR>")
+vim.keymap.set("n", "<C-o>", ":bd<CR>")
+
+require("fzf-lua").setup({})
+
+require("oil").setup({
+    columns = { "icon" },
+    view_options = {
+        show_hidden = true,
     },
-    {
-        "akinsho/bufferline.nvim",
-        version = "*",
-        dependencies = "nvim-tree/nvim-web-devicons",
-        opts = {
-            vim.keymap.set("n", "<C-n>", ":bn<CR>"),
-            vim.keymap.set("n", "<C-p>", ":bp<CR>"),
-            vim.keymap.set("n", "<C-o>", ":bd<CR>"),
-        },
-    },
-    { "junegunn/fzf" },
-    {
-        "ibhagwan/fzf-lua",
-        -- optional for icon support
-        dependencies = { "nvim-tree/nvim-web-devicons" },
-        -- or if using mini.icons/mini.nvim
-        -- dependencies = { "nvim-mini/mini.icons" },
-        ---@module "fzf-lua"
-        ---@type fzf-lua.Config|{}
-        ---@diagnostic disable: missing-fields
-        opts = {},
-        ---@diagnostic enable: missing-fields
-    },
-    {
-        "stevearc/oil.nvim",
-        opts = {
-            columns = { "icon" },
-            view_options = {
-                show_hidden = true,
-            },
-            vim.keymap.set("n", "-", "<CMD>Oil<CR>", { desc = "Open Parent Directory" }),
-        },
-    },
-    {
-        "terrortylor/nvim-comment",
-        config = function()
-            require("nvim_comment").setup({ create_mappings = false })
-            vim.keymap.set({ "n", "v" }, "<leader>/", ":CommentToggle<CR>", { desc = "Toggle Comment" })
-        end,
-    },
-    {
-        "folke/tokyonight.nvim",
-        lazy = false,
-        priority = 1000,
-        opts = {},
-        init = function()
-            vim.cmd.colorscheme("tokyonight-night")
-        end,
-    },
-    { "christoomey/vim-tmux-navigator" },
-}
+})
+vim.keymap.set("n", "-", "<CMD>Oil<CR>", { desc = "Open Parent Directory" })
+
+require("nvim_comment").setup({ create_mappings = false })
+vim.keymap.set({ "n", "v" }, "<leader>/", ":CommentToggle<CR>", { desc = "Toggle Comment" })
+
+require("plugins.treesitter")
+require("plugins.blink")
+require("plugins.nvim-lsp")
+require("plugins.conform")
+require("plugins.lint")
+require("plugins.noice")
+require("plugins.telescope")
+require("plugins.gitsigns")
+require("plugins.todo-comments")
+require("plugins.flash")
+require("plugins.harpoon")
+require("plugins.mini")

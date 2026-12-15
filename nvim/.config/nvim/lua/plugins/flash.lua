@@ -1,15 +1,5 @@
-return {
-	"folke/flash.nvim",
-	event = "VeryLazy",
-	opts = {},
-	keys = {
-		{
-			"ss",
-			mode = { "n", "x", "o" },
-			function()
-				require("flash").jump()
-			end,
-			desc = "Flash",
-		},
-	},
-}
+require("flash").setup({})
+
+vim.keymap.set({ "n", "x", "o" }, "ss", function()
+	require("flash").jump()
+end, { desc = "Flash" })
