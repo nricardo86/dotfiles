@@ -9,6 +9,14 @@ require("mason").setup({
 	},
 })
 
+-- Points lua_ls at the running Neovim's runtime (defines the `vim` global) and at
+-- plugins as they are required. Don't add a .luarc.json here: it overrides this.
+require("lazydev").setup({
+	library = {
+		{ path = "${3rd}/luv/library", words = { "vim%.uv" } },
+	},
+})
+
 -- Useful status updates for LSP.
 require("fidget").setup({})
 
@@ -243,6 +251,11 @@ local servers = {
 		-- cmd = { ... },
 		-- filetypes = { ... },
 		-- capabilities = {},
+		-- init.lua: finds this config's root even when it isn't in a git checkout
+		root_markers = {
+			{ ".luarc.json", ".luarc.jsonc", ".stylua.toml", "stylua.toml", "selene.toml", "init.lua" },
+			".git",
+		},
 		settings = {
 			Lua = {
 				completion = {

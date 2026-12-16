@@ -47,7 +47,7 @@ vim.pack.add({
     gh("junegunn/fzf"),
     gh("ibhagwan/fzf-lua"),
     gh("lewis6991/gitsigns.nvim"),
-    gh("ThePrimeagen/harpoon"),
+    { src = gh("ThePrimeagen/harpoon"), version = "harpoon2" },
     gh("folke/lazydev.nvim"),
     { src = gh("L3MON4D3/LuaSnip"), version = vim.version.range("2.*") },
     gh("mason-org/mason-lspconfig.nvim"),

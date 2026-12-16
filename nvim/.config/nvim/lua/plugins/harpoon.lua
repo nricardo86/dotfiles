@@ -1,18 +1,17 @@
-local mark = require("harpoon.mark")
-local ui = require("harpoon.ui")
+local harpoon = require("harpoon")
 
-vim.keymap.set("n", "<leader>a", mark.add_file, { desc = "Add current buffer to Harpoon" })
-vim.keymap.set("n", "<leader>e", ui.toggle_quick_menu, { desc = "display harpoon list" })
+-- Save edits made in the menu (reorder/delete lines) when it is closed
+harpoon:setup({ settings = { save_on_toggle = true, sync_on_ui_close = true } })
 
-vim.keymap.set("n", "<C-q>", function()
-	ui.nav_file(1)
-end)
-vim.keymap.set("n", "<C-w>", function()
-	ui.nav_file(2)
-end)
-vim.keymap.set("n", "<C-e>", function()
-	ui.nav_file(3)
-end)
-vim.keymap.set("n", "<C-r>", function()
-	ui.nav_file(4)
-end)
+vim.keymap.set("n", "<leader>a", function()
+	harpoon:list():add()
+end, { desc = "Add current buffer to Harpoon" })
+vim.keymap.set("n", "<leader>e", function()
+	harpoon.ui:toggle_quick_menu(harpoon:list())
+end, { desc = "display harpoon list" })
+
+for i, key in ipairs({ "<C-q>", "<C-w>", "<C-e>", "<C-r>" }) do
+	vim.keymap.set("n", key, function()
+		harpoon:list():select(i)
+	end, { desc = "Harpoon file " .. i })
+end
