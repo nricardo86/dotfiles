@@ -6,7 +6,7 @@ mullvad disconnect
 pkill ssh-agent
 pkill gpg-agent
 
-nmcli radio wifi off
-bluetooth off
+# nmcli radio wifi off
+# bluetooth off
 
 loginctl terminate-user $USER
