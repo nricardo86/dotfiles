@@ -79,7 +79,6 @@
         ],
         "on-scroll-up": "brightnessctl set 10%+",
         "on-scroll-down": "brightnessctl set 10%-",
-        "on-click-right": "ghostty --title=display -e display-settings-tui",
         "min-length": 6
     },
     "battery": {
@@ -110,7 +109,7 @@
         "format": "{icon} {volume}%",
         "format-muted": "",
         "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
-        "on-click-right": "ghostty --title=wiremix -e wiremix",
+        "on-click-right": "pavucontrol -t 3",
         "on-scroll-up": "pactl set-sink-volume @DEFAULT_SINK@ +5%",
         "on-scroll-down": "pactl set-sink-volume @DEFAULT_SINK@ -5%",
         "scroll-step": 5,
@@ -133,7 +132,7 @@
         "format-source": " {volume}%",
         "format-source-muted": " ",
         "on-click": "pactl set-source-mute @DEFAULT_SOURCE@ toggle",
-        "on-click-right": "ghostty --title=wiremix -e wiremix -v input",
+        "on-click-right": "pavucontrol -t 4",
         "on-scroll-up": "pactl set-source-volume @DEFAULT_SOURCE@ +5%",
         "on-scroll-down": "pactl set-source-volume @DEFAULT_SOURCE@ -5%",
         "scroll-step": 5
@@ -159,7 +158,7 @@
         "tooltip-format-wifi": "  {ifname} @ {essid} {signalStrength}%\nIP: {ipaddr}\nStrength: {signalStrength}%\nFreq: {frequency}GHz",
         "max-length": 50,
         "on-click": "ghostty --title=nmtui -e nmtui",
-        "on-click-right": "ghostty --title=nmtui -e $HOME/.config/hypr/scripts/impala.sh"
+        "on-click-right": "ghostty --title=nmtui -e nmtui"
     },
     "temperature": {
         "thermal-zone": 1,
