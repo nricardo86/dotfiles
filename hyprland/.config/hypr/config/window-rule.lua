@@ -14,14 +14,16 @@ hl.window_rule({
 
 hl.window_rule({
     match = {
-        class = "^(librewolf|firefox-esr|chromium|SheetCamTNG-dev|librewolf|[kK]i[cC]ad|pcb_calculator|eeschema|gerbview|pcbnew|bitmap2component|FreeCAD|Tor Browser|soffice)$",
+        class =
+        "^(librewolf|firefox-esr|chromium|SheetCamTNG-dev|librewolf|[kK]i[cC]ad|pcb_calculator|eeschema|gerbview|pcbnew|bitmap2component|FreeCAD|Tor Browser|soffice)$",
     },
     opacity = 1.0,
 })
 
 hl.window_rule({
     match = {
-        class = "^([kK]i[cC]ad|bitmap2component|pcb_calculator|Tor Browser|virt-manager|qt.ct|nwg-look|xdg-desktop-portal*|org.remmina.Remmina)$",
+        class =
+        "^([kK]i[cC]ad|bitmap2component|pcb_calculator|Tor Browser|virt-manager|qt.ct|nwg-look|xdg-desktop-portal*|org.remmina.Remmina)$",
     },
     float = true,
 })
@@ -36,7 +38,7 @@ hl.window_rule({
 
 hl.window_rule({
     match = {
-        class = "^(io.bassi.Amberol|xdg-desktop-portal-gtk)$",
+        class = "^(org.pulseaudio.pavucontrol|io.bassi.Amberol|xdg-desktop-portal-gtk)$",
     },
     float = true,
     size = "1200 1000",

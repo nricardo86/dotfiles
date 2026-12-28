@@ -89,7 +89,6 @@ end
 zoxide init fish | source
 fzf --fish | source
 fzf_configure_bindings
-fnm env --use-on-cd --shell fish | source
 
 #Start Hyprland
 if uwsm check may-start >/dev/null && [ "$XDG_VTNR" -eq 1 ]
