@@ -75,7 +75,7 @@ hl.window_rule({
 
 hl.window_rule({
     match = {
-        title = "^(galc|nmtui|bluetuith|pass|wiremix|display)$",
+        title = "^(galc|nmtui|bluetuith|pass)$",
     },
     float = true,
     size = "800 600",
