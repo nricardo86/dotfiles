@@ -2,6 +2,7 @@
 set -g fish_key_bindings fish_vi_key_bindings
 set -gx EDITOR nvim
 set -gx BROWSER librewolf
+set -gx LEDGER_FILE $HOME/Documents/ricardo/archives/finances/main.journal
 set -gx TERM screen-256color
 
 set -x LESS_TERMCAP_mb (printf '\e[1;35m')
